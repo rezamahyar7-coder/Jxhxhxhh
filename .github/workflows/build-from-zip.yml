@@ -3,12 +3,12 @@ name: Pharma Wholesale Suite - Build from uploaded ZIP
   workflow_dispatch: {}
   push:
     paths:
-    - Pharma_Wholesale_Management_Suite_v3_4_0_GITHUB_ACTIONS.zip
+    - Pharma_Wholesale_Management_Suite_v3_4_0_SOURCE_ONLY.zip
 permissions:
   contents: write
 concurrency:
   group: pharma-wholesale-zip-${{ github.ref }}
-  cancel-in-progress: 'true'
+  cancel-in-progress: false
 jobs:
   windows-x64:
     name: Windows x64 - EXE and Setup
@@ -20,7 +20,7 @@ jobs:
       shell: pwsh
       run: '$ErrorActionPreference = ''Stop''
 
-        $archive = "Pharma_Wholesale_Management_Suite_v3_4_0_GITHUB_ACTIONS.zip"
+        $archive = "Pharma_Wholesale_Management_Suite_v3_4_0_SOURCE_ONLY.zip"
 
         if (-not (Test-Path -LiteralPath $archive)) { throw "Upload $archive to the repository root." }
 
@@ -140,7 +140,7 @@ jobs:
       shell: bash
       run: 'set -euo pipefail
 
-        ARCHIVE="Pharma_Wholesale_Management_Suite_v3_4_0_GITHUB_ACTIONS.zip"
+        ARCHIVE="Pharma_Wholesale_Management_Suite_v3_4_0_SOURCE_ONLY.zip"
 
         if [[ ! -f "$ARCHIVE" ]]; then echo "::error::Upload $ARCHIVE to the repository root."; exit 1; fi
 
